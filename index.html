@@ -111,6 +111,50 @@
       max-width: 68ch;
     }
 
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: #27272a;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #fde047;
+      border-color: #fde047;
+      opacity: 0.95;
+    }
+
     /* Section Headings */
     h2 {
       font-size: 1.15rem;
@@ -276,6 +320,9 @@
       .container {
         padding: 1.25rem 1rem 3rem;
       }
+      .action-buttons .btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -292,6 +339,17 @@
         DIY handmade and anticommercial Free Tekno merch locking in on chaotic art creation.
         The inaugural artist storefront inside the BuzzinBucharest Telegram Mini-App ecosystem.
       </p>
+      <div class="action-buttons">
+        <a href="https://instagram.com/antiistyle/" target="_blank" rel="noopener noreferrer" class="btn">
+          Check Antistyle
+        </a>
+        <a href="https://instagram.com/buzzinbucharest/" target="_blank" rel="noopener noreferrer" class="btn">
+          Check BuzzinBucharest
+        </a>
+        <a href="https://t.me/buzzinbucharest_bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Check Merch
+        </a>
+      </div>
     </header>
 
     <section class="meta-grid" aria-label="Artist metadata">
@@ -435,3 +493,4 @@
   </main>
 </body>
 </html>
+```[cite: 26]
