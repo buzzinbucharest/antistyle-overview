@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antistyle Creations — Artist Overview | BuzzinMerch</title>
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --surface: #18181b;
+      --surface-hover: #222226;
+      --border: #2e2e33;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #facc15;
+      --red: #dc2626;
+      --font-mono: 'Courier New', Courier, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Header / Hero */
+    .hero {
+      background: linear-gradient(145deg, #1a1a1e 0%, #111113 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--accent),
+        var(--accent) 12px,
+        #111 12px,
+        #111 24px
+      );
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      background: #27272a;
+      color: var(--text);
+      border: 1px solid #3f3f46;
+    }
+
+    .badge.accent {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+
+    .badge.red {
+      background: rgba(220, 38, 38, 0.15);
+      color: #f87171;
+      border-color: rgba(220, 38, 38, 0.4);
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: 1.15rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 2.25rem 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Stats / Meta Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+
+    .meta-label {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .meta-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+      color: var(--text);
+    }
+
+    /* Bio / Ethos */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel p + p {
+      margin-top: 0.75rem;
+    }
+
+    /* Prefix / ID System */
+    .prefix-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .prefix-pill {
+      background: #121214;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .prefix-pill strong {
+      color: var(--accent);
+    }
+
+    /* Catalog Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .item-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #27272a;
+      color: var(--text);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .item-price {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .item-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .item-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .item-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #71717a;
+      border-top: 1px dashed var(--border);
+      padding-top: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 1.4rem;
+      }
+      .container {
+        padding: 1.25rem 1rem 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge accent">BuzzinMerch · Shop #01</span>
+        <span class="badge">German DIY Artist</span>
+        <span class="badge red">Punk / Free Tekno</span>
+      </div>
+      <h1>Antistyle Creations</h1>
+      <p class="tagline">
+        DIY handmade and anticommercial Free Tekno merch locking in on chaotic art creation.
+        The inaugural artist storefront inside the BuzzinBucharest Telegram Mini-App ecosystem.
+      </p>
+    </header>
+
+    <section class="meta-grid" aria-label="Artist metadata">
+      <div class="meta-card">
+        <div class="meta-label">Platform</div>
+        <div class="meta-value">BuzzinMerch (BuzzinBucharest)</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Origin &amp; Shipping</div>
+        <div class="meta-value">Germany &rarr; Bucharest / EU</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Primary Mediums</div>
+        <div class="meta-value">Linocut Block Prints, Patches, Stickers, Buttons</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Initial Catalog</div>
+        <div class="meta-value">PAT-001 – PAT-006 (Patches)</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Artist ethos and aesthetic">
+      <h2>Ethos &amp; Aesthetic</h2>
+      <p>
+        Rooted in the underground Punk and Free Tekno sound-system scene, <strong>Antistyle Creations</strong>
+        produces raw, hand-carved and hand-printed wearable art. Every piece favors tactile imperfection—frayed
+        edges, exposed stitching, repurposed denim, ribbed corduroy, and heavy raw canvas—over polished commercial production.
+      </p>
+      <p>
+        Visual motifs span labyrinthine geometry, spiral-eyed creatures, hypnotic web-mazes, starbursts, and
+        twin totem silhouettes, designed for battle vests, tour bags, and after-hours raves.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Catalog numbering system">
+      <h2>BuzzinMerch Catalog ID System</h2>
+      <p>
+        All items in the storefront follow a standardized <code>&lt;PREFIX&gt;-&lt;ID&gt;</code> numbering
+        convention starting at <code>001</code> per category:
+      </p>
+      <div class="prefix-list">
+        <div class="prefix-pill"><strong>PAT</strong> — Patch (Active: 001–006)</div>
+        <div class="prefix-pill"><strong>STI</strong> — Sticker (Upcoming)</div>
+        <div class="prefix-pill"><strong>BTN</strong> — Button (Upcoming)</div>
+      </div>
+    </section>
+
+    <section aria-label="Featured catalog">
+      <h2>Catalog · Handmade DIY Patches (PAT Series)</h2>
+      <div class="catalog-grid">
+        <article class="item-card">
+          <div>
+            <div class="item-header">
+              <span class="item-id">PAT-001</span>
+              <span class="item-price">40 RON</span>
+            </div>
+            <h3 class="item-title">Labyrinth Checker Patch</h3>
+            <p class="item-desc">
+              Hand-carved linocut block print on dark denim, stitched over black-and-white gingham with raw frayed edges.
+            </p>
+          </div>
+          <div class="item-meta">Source: #antistyle-01.jpg · Denim / Gingham</div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-header">
+              <span class="item-id">PAT-002</span>
+              <span class="item-price">40 RON</span>
+            </div>
+            <h3 class="item-title">Corduroy Wave Totem Patch</h3>
+            <p class="item-desc">
+              Silver-grey DIY relief print on black fabric, anchored onto ribbed brown corduroy with visible white stitching.
+            </p>
+          </div>
+          <div class="item-meta">Source: #antistyle-02.jpg · Cloth / Corduroy</div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-header">
+              <span class="item-id">PAT-003</span>
+              <span class="item-price">35 RON</span>
+            </div>
+            <h3 class="item-title">Spiral-Eyed Beast Patch</h3>
+            <p class="item-desc">
+              High-voltage red linocut grin pressed onto army-olive cotton with unhemmed edges. Pure underground mischief.
+            </p>
+          </div>
+          <div class="item-meta">Source: #antistyle-03.jpg · Army-Olive Cotton</div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-header">
+              <span class="item-id">PAT-004</span>
+              <span class="item-price">35 RON</span>
+            </div>
+            <h3 class="item-title">Tekno Maze Circle Patch</h3>
+            <p class="item-desc">
+              Circular black block print on heavy raw cloth featuring a hypnotic web-and-labyrinth spiral for free-party heads.
+            </p>
+          </div>
+          <div class="item-meta">Source: #antistyle-04.jpg · Heavy Raw Textile</div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-header">
+              <span class="item-id">PAT-005</span>
+              <span class="item-price">30 RON</span>
+            </div>
+            <h3 class="item-title">Sunburst Explosion Patch</h3>
+            <p class="item-desc">
+              Detonating red-orange starburst print on heavy off-white canvas with frayed borders for maximum contrast.
+            </p>
+          </div>
+          <div class="item-meta">Source: #antistyle-05.jpg · Off-White Canvas</div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-header">
+              <span class="item-id">PAT-006</span>
+              <span class="item-price">35 RON</span>
+            </div>
+            <h3 class="item-title">Dual Totem Denim Patch</h3>
+            <p class="item-desc">
+              Slate-blue relief print on raw indigo denim with twin totem silhouettes and scratched grain.
+            </p>
+          </div>
+          <div class="item-meta">Source: #antistyle-06.webp · Raw Indigo Denim</div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>ANTISTYLE CREATIONS · BUZZINMERCH</span>
+      <span>BUZZINBUCHAREST · UNDERGROUND DIY</span>
+    </footer>
+  </main>
+</body>
+</html>
